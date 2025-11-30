@@ -11,8 +11,12 @@ on:
     - cron: "30 1 * * *"
   workflow_dispatch:
 
+permissions:
+  issues: write
+  pull-requests: write
+
 jobs:
   issue-bot:
     uses: zotero-plugin-dev/workflows/.github/workflows/issue-bot.yml@main
-    secrets:
-      github-token: ${{ secrets.GITHUB_TOKEN }}
+    # secrets:
+    #   github-token: ${{ secrets.GITHUB_TOKEN }}
